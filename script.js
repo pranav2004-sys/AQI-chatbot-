@@ -69,7 +69,7 @@
 //       return;
 //     }
 
-//     const apiKey = "AIzaSyCfTWHs1nOU6jq6ka3yMIKWQZXEMmzoji8";
+//     const apiKey = "Your API key";
 //     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
 //     try {
