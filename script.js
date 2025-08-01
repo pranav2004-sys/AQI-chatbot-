@@ -1,99 +1,3 @@
-// document.addEventListener("DOMContentLoaded", function () {
-//   const chatbotContainer = document.getElementById("chatbot-container");
-//   const closeBtn = document.getElementById("close-btn");
-//   const sendBtn = document.getElementById("send-btn");
-//   const chatbotInput = document.getElementById("chatbot-input");
-//   const chatbotMessages = document.getElementById("chatbot-messages");
-//   const chatbotIcon = document.getElementById("chatbot-icon");
-
-//   chatbotIcon.addEventListener("click", () => {
-//     chatbotContainer.classList.remove("hidden");
-//     chatbotIcon.style.display = "none";
-//   });
-
-//   closeBtn.addEventListener("click", () => {
-//     chatbotContainer.classList.add("hidden");
-//     chatbotIcon.style.display = "flex";
-//   });
-
-//   sendBtn.addEventListener("click", sendMessage);
-//   chatbotInput.addEventListener("keypress", function (e) {
-//     if (e.key === "Enter") sendMessage();
-//   });
-
-//   function sendMessage() {
-//     const userMessage = chatbotInput.value.trim();
-//     if (userMessage) {
-//       appendMessage("user", userMessage);
-//       chatbotInput.value = "";
-//       getBotResponse(userMessage);
-//     }
-//   }
-
-//   function appendMessage(sender, message) {
-//     const messageElement = document.createElement("div");
-//     messageElement.classList.add("message", sender);
-//     messageElement.textContent = message;
-//     chatbotMessages.appendChild(messageElement);
-//     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-//   }
-
-//   // ✅ Embedded dataset from bangalore_aqi.csv
-//   const aqiData = [
-//     { area: "Jayanagar", AQI: 72, PM2_5: 34, PM10: 54, NO2: 18, SO2: 12 },
-//     { area: "Whitefield", AQI: 95, PM2_5: 45, PM10: 80, NO2: 20, SO2: 15 },
-//     { area: "Hebbal", AQI: 110, PM2_5: 55, PM10: 90, NO2: 25, SO2: 18 },
-//     { area: "BTM Layout", AQI: 88, PM2_5: 40, PM10: 70, NO2: 22, SO2: 14 },
-//     { area: "Koramangala", AQI: 105, PM2_5: 50, PM10: 85, NO2: 23, SO2: 17 }
-//   ];
-
-//   function getAQIResponse(message) {
-//     const lower = message.toLowerCase();
-//     for (const item of aqiData) {
-//       if (lower.includes(item.area.toLowerCase())) {
-//         return `AQI info for ${item.area}:
-//         AQI: ${item.AQI}
-//         PM2.5: ${item.PM2_5}
-//         PM10: ${item.PM10}
-//         NO2: ${item.NO2}
-//         SO2: ${item.SO2}`;
-//       }
-//     }
-//     return null;
-//   }
-
-//   async function getBotResponse(userMessage) {
-//     const aqiReply = getAQIResponse(userMessage);
-//     if (aqiReply) {
-//       appendMessage("bot", aqiReply);
-//       return;
-//     }
-
-//     const apiKey = "Your API key";
-//     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-
-//     try {
-//       const response = await fetch(apiUrl, {
-//         method: "POST",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify({
-//           contents: [{ parts: [{ text: userMessage }] }]
-//         })
-//       });
-
-//       if (!response.ok) throw new Error(`API error: ${response.status}`);
-
-//       const data = await response.json();
-//       const botMessage = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't understand.";
-//       appendMessage("bot", botMessage);
-//     } catch (error) {
-//       console.error("Error fetching bot response:", error);
-//       appendMessage("bot", "Sorry, something went wrong. Please try again.");
-//     }
-//   }
-// });
-
-
 document.addEventListener("DOMContentLoaded", function () {
   const chatbotContainer = document.getElementById("chatbot-container");
   const closeBtn = document.getElementById("close-btn");
@@ -201,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    const apiKey = "AIzaSyCfTWHs1nOU6jq6ka3yMIKWQZXEMmzoji8";
+    const apiKey = "Your API Key";
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
     try {
